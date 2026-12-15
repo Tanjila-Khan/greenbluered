@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Inquiries · Orbit</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <main class="wrap page-pad">
+    <a class="logo" href="/"><i></i>orbit</a>
+    <section>
+      <div class="sec-head">
+        <span class="chip"><i></i>Studio inbox</span>
+        <h2>Inquiries</h2>
+        <p>Every brief is stored in the studio database. Email sends as soon as the mailbox settings are in the server environment.</p>
+      </div>
+      <form class="brief" id="gate" style="max-width:520px">
+        <label>Admin key<input type="password" id="key" autocomplete="current-password" required></label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn sm" type="submit">Show inquiries</button>
+          <button class="btn ghost sm" type="button" id="refresh" hidden>Refresh</button>
+          <button class="btn ghost sm" type="button" id="testMail" hidden>Send test email</button>
+        </div>
+        <p class="bf-status" id="status" role="status"></p>
+        <p class="note" id="mailNote"></p>
+      </form>
+      <div class="stack" id="list" style="margin-top:18px"></div>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const status = $("status");
+    const list = $("list");
+    const refresh = $("refresh");
+    const testMail = $("testMail");
+    const mailNote = $("mailNote");
+    const labels = {
+      sent: "Emailed",
+      pending: "Saved, waiting to email",
+      failed: "Saved, email failed",
+    };
+    let key = sessionStorage.getItem("orbit-admin-key") || "";
+    if (key) $("key").value = key;
+
+    $("gate").addEventListener("submit", (e) => {
+      e.preventDefault();
+      key = $("key").value;
+      sessionStorage.setItem("orbit-admin-key", key);
+      load();
+    });
+    refresh.addEventListener("click", load);
+    testMail.addEventListener("click", sendTest);
+    if (key) load();
+
+    async function load() {
+      status.className = "bf-status";
+      status.textContent = "Loading…";
+      list.replaceChildren();
+      try {
+        const res = await fetch("/api/inquiries", { headers: { "x-admin-key": key } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          status.classList.add("bad");
+          status.textContent = data.error || "Could not load inquiries.";
+          refresh.hidden = true;
+          return;
+        }
+        const items = data.inquiries || [];
+        const mail = data.mail || { ready: false, missing: [] };
+        status.classList.add("ok");
+        status.textContent = items.length ? `${items.length} saved ${items.length === 1 ? "brief" : "briefs"}.` : "No briefs yet.";
+        mailNote.textContent = mail.ready
+          ? `Mailbox connected. New briefs are emailed to ${mail.to}.`
+          : `Mailbox not connected yet. Briefs stay in the database until you add ${ (mail.missing || []).join(", ") } to .env and restart.`;
+        refresh.hidden = false;
+        testMail.hidden = false;
+        items.forEach((item) => list.append(card(item)));
+      } catch {
+        status.classList.add("bad");
+        status.textContent = "Network error. Is the server running?";
+      }
+    }
+
+    function card(item) {
+      const el = document.createElement("article");
+      el.className = "inquiry";
+      const h = document.createElement("h3");
+      h.textContent = item.name || "Untitled";
+      const when = document.createElement("div");
+      when.className = "when";
+      const stamp = item.createdAt ? new Date(item.createdAt).toLocaleString() : "";
+      when.textContent = [stamp, item.email, item.type, item.timeline].filter(Boolean).join(" · ");
+      const row = document.createElement("div");
+      row.className = "mail-state";
+      const badge = document.createElement("span");
+      badge.className = "estate " + (item.emailStatus || "pending");
+      badge.textContent = labels[item.emailStatus] || "Saved";
+      row.append(badge);
+      if (item.emailStatus !== "sent") {
+        const retry = document.createElement("button");
+        retry.className = "btn ghost sm";
+        retry.type = "button";
+        retry.textContent = "Email this brief";
+        retry.addEventListener("click", () => resend(item.id, retry));
+        row.append(retry);
+      }
+      const pre = document.createElement("pre");
+      pre.textContent = item.brief || item.message || "";
+      el.append(h, when, row);
+      if (item.emailError) {
+        const err = document.createElement("p");
+        err.className = "note";
+        err.textContent = item.emailError;
+        el.append(err);
+      }
+      el.append(pre);
+      return el;
+    }
+
+    async function resend(id, btn) {
+      btn.disabled = true;
+      const previous = btn.textContent;
+      btn.textContent = "Sending…";
+      try {
+        const res = await fetch("/api/inquiries/" + id + "/resend", {
+          method: "POST",
+          headers: { "x-admin-key": key },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) await load();
+        status.className = "bf-status " + (res.ok ? "ok" : "bad");
+        status.textContent = data.message || data.error || "Could not email that brief.";
+      } catch {
+        status.className = "bf-status bad";
+        status.textContent = "Network error. Is the server running?";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = previous;
+      }
+    }
+
+    async function sendTest() {
+      testMail.disabled = true;
+      status.className = "bf-status";
+      status.textContent = "Sending a test email…";
+      try {
+        const res = await fetch("/api/mail/test", {
+          method: "POST",
+          headers: { "x-admin-key": key },
+        });
+        const data = await res.json().catch(() => ({}));
+        status.className = "bf-status " + (res.ok ? "ok" : "bad");
+        status.textContent = data.message || data.error || "Could not send the test email.";
+      } catch {
+        status.className = "bf-status bad";
+        status.textContent = "Network error. Is the server running?";
+      } finally {
+        testMail.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Orbit Portfolio</title>
+  <meta name="description" content="Orbit makes playful 3D sites, brands and motion. Try the studio tools, then send a project brief.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&family=Bricolage+Grotesque:wght@700;800&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <div id="cur" aria-hidden="true"></div>
+  <canvas id="burst" aria-hidden="true"></canvas>
+
+  <div class="wrap nav">
+    <div class="pill">
+      <a class="logo" href="#top"><i></i>orbit</a>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#studio">Studio tools</a>
+        <a href="#process">Process</a>
+      </div>
+      <a class="btn sm" href="#contact">Say hi</a>
+    </div>
+  </div>
+
+  <main id="top" class="wrap">
+    <header class="hero" id="hero">
+      <canvas id="stage3d" aria-label="Interactive 3D scene with a friendly astronaut robot, planets and stars. Move the pointer to push things around. Drag to spin the astronaut."></canvas>
+      <div class="hero-copy">
+        <span class="chip"><i></i>Interactive studio · taking projects</span>
+        <h1>Websites that <mark>float</mark>, bounce and say hi.</h1>
+        <p>Orbit makes playful 3D sites, brands and motion. Meet Orbit-7. Pat it and it purrs, be mean and it gets dizzy, ignore it and it falls asleep. Then try the free studio tools below.</p>
+        <div class="cta-row">
+          <a class="btn" href="#work">See our work</a>
+          <a class="btn soft" href="#studio">Try the tools</a>
+        </div>
+      </div>
+      <div class="say" id="say">
+        <b>Orbit-7<small id="moodTxt">awake</small></b>
+        <span id="sayTxt" aria-live="polite">Hi! Pat me, poke me, or leave me alone for a nap.</span>
+        <div class="tools3d" role="group" aria-label="How do you treat the robot?">
+          <button class="tbtn" id="tPat" type="button" aria-pressed="true">Pat</button>
+          <button class="tbtn" id="tSlap" type="button" aria-pressed="false">Slap</button>
+          <button class="tbtn" id="tPunch" type="button" aria-pressed="false">Punch</button>
+          <button class="tbtn" id="tSleep" type="button">Sleep</button>
+        </div>
+      </div>
+      <span class="hint">Pick a tool, then click the robot · Drag to spin it</span>
+    </header>
+
+    <div class="tape" aria-hidden="true"><div class="track" id="marq"></div></div>
+
+    <section id="about">
+      <p class="hello">A small studio making things that feel <em>alive</em>: bright colour, soft 3D and a little bit of play.</p>
+      <div class="stats">
+        <div class="stat c-violet"><b>8</b><span>Years in interactive design</span></div>
+        <div class="stat c-pink"><b>40+</b><span>Sites and launches shipped</span></div>
+        <div class="stat c-yellow"><b>5</b><span>Disciplines under one roof</span></div>
+        <div class="stat c-mint"><b>&lt;24h</b><span>Typical reply time</span></div>
+      </div>
+    </section>
+
+    <section id="services" style="padding-top:0">
+      <div class="sec-head">
+        <span class="chip">Services</span>
+        <h2>What we make</h2>
+        <p>Four focused offers. Pick one, or combine them into a full launch.</p>
+      </div>
+      <div class="svc">
+        <article class="c-violet">
+          <div class="ic"><svg viewBox="0 0 34 34"><path d="M17 3l12 7v14l-12 7-12-7V10z"/><path d="M5 10l12 7 12-7M17 17v14"/></svg></div>
+          <h3>3D &amp; WebGL</h3>
+          <p>Real-time scenes and pointer-driven hero moments that run smoothly on phones.</p>
+          <ul><li>three.js</li><li>Shaders</li></ul>
+        </article>
+        <article class="c-pink">
+          <div class="ic"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="12"/><path d="M17 5v24M5 17h24"/></svg></div>
+          <h3>Brand &amp; logos</h3>
+          <p>Logos, colour and type systems delivered as clean files your team can use.</p>
+          <ul><li>Logo kit</li><li>Guidelines</li></ul>
+          <a href="#studio">Try the logo maker →</a>
+        </article>
+        <article class="c-yellow">
+          <div class="ic"><svg viewBox="0 0 34 34"><rect x="4" y="7" width="26" height="20" rx="4"/><path d="M14 13l7 4-7 4z"/></svg></div>
+          <h3>Motion &amp; media</h3>
+          <p>Generative visuals, short loops and image prep, from background removal to retouching.</p>
+          <ul><li>Video</li><li>Retouching</li></ul>
+          <a href="#studio">Open the media tools →</a>
+        </article>
+        <article class="c-mint">
+          <div class="ic"><svg viewBox="0 0 34 34"><path d="M11 10l-7 7 7 7M23 10l7 7-7 7M19 6l-4 22"/></svg></div>
+          <h3>Front-end &amp; systems</h3>
+          <p>Accessible, themeable components and docs that keep big teams consistent.</p>
+          <ul><li>Design systems</li><li>A11y</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="work" style="padding-top:0">
+      <div class="sec-head">
+        <span class="chip">Selected work</span>
+        <h2>Recent projects</h2>
+        <p>Six demo projects. The covers are painted live in your browser.</p>
+      </div>
+      <div class="work" id="workGrid"></div>
+    </section>
+
+    <section id="studio">
+      <div class="studio-box">
+        <div class="sec-head">
+          <span class="chip">Studio tools</span>
+          <h2>Make it yourself</h2>
+          <p>Five free tools that run entirely in your browser. Your files never leave the page.</p>
+        </div>
+        <div class="tabs" role="tablist" id="tabs">
+          <button class="tab" role="tab" aria-selected="true" data-t="logo">Logo maker</button>
+          <button class="tab" role="tab" aria-selected="false" data-t="bg">Background remover</button>
+          <button class="tab" role="tab" aria-selected="false" data-t="wm">Watermark remover</button>
+          <button class="tab" role="tab" aria-selected="false" data-t="img">Image generator</button>
+          <button class="tab" role="tab" aria-selected="false" data-t="vid">Video generator</button>
+        </div>
+
+        <div class="panel" data-p="logo">
+          <div class="ctl">
+            <label>Brand name<input type="text" id="lgName" value="Orbit Studio" maxlength="24"></label>
+            <label>Shape
+              <select id="lgShape">
+                <option>circle</option>
+                <option>hexagon</option>
+                <option>diamond</option>
+                <option>rounded</option>
+                <option>ring</option>
+              </select>
+            </label>
+            <div class="row">
+              <label>Shape color<input type="color" id="lgA" value="#ff7a9c"></label>
+              <label>Text color<input type="color" id="lgB" value="#ffffff"></label>
+            </div>
+            <label>Background<input type="color" id="lgBg" value="#1e1b3a"></label>
+            <button class="btn sm" id="lgRand" type="button">Shuffle style</button>
+            <button class="btn ghost sm" id="lgPng" type="button">Download PNG</button>
+            <button class="btn ghost sm" id="lgSvg" type="button">Download SVG</button>
+          </div>
+          <div class="stage"><canvas id="lgCv" width="640" height="640"></canvas></div>
+        </div>
+
+        <div class="panel" data-p="bg" hidden>
+          <div class="ctl">
+            <label>Image<input type="file" id="bgFile" accept="image/*"></label>
+            <label>Tolerance <span id="bgTv">40</span><input type="range" id="bgTol" min="5" max="120" value="40"></label>
+            <label>Edge softness <span id="bgSv">2</span><input type="range" id="bgSoft" min="0" max="6" value="2"></label>
+            <button class="btn sm" id="bgRun" type="button" disabled>Remove background</button>
+            <button class="btn ghost sm" id="bgDl" type="button" disabled>Download PNG</button>
+            <p class="note">Samples the colour of the four corners and clears connected pixels close to it. Works best on plain or studio backgrounds.</p>
+          </div>
+          <div class="stage chk"><canvas id="bgCv" width="640" height="420"></canvas></div>
+        </div>
+
+        <div class="panel" data-p="wm" hidden>
+          <div class="ctl">
+            <label>Image<input type="file" id="wmFile" accept="image/*"></label>
+            <label>Brush size <span id="wmBv">28</span><input type="range" id="wmBrush" min="6" max="80" value="28"></label>
+            <button class="btn sm" id="wmRun" type="button" disabled>Remove painted area</button>
+            <button class="btn ghost sm" id="wmClear" type="button" disabled>Clear mask</button>
+            <button class="btn ghost sm" id="wmDl" type="button" disabled>Download PNG</button>
+            <p class="note">Paint over the watermark, then remove. The area is filled from surrounding pixels, so it suits small marks on smooth areas. Use it only on images you own or have permission to edit.</p>
+          </div>
+          <div class="stage"><canvas id="wmCv" width="640" height="420" style="touch-action:none;cursor:crosshair"></canvas></div>
+        </div>
+
+        <div class="panel" data-p="img" hidden>
+          <div class="ctl">
+            <label>Seed<input type="text" id="igSeed" value="orbit-26"></label>
+            <label>Style
+              <select id="igStyle">
+                <option value="flow">Flow field</option>
+                <option value="blobs">Soft blobs</option>
+                <option value="grid">Mosaic</option>
+                <option value="rings">Rings</option>
+              </select>
+            </label>
+            <label>Palette
+              <select id="igPal">
+                <option value="aurora">Candy</option>
+                <option value="ember">Sunny</option>
+                <option value="tide">Bubble</option>
+                <option value="mono">Ink</option>
+              </select>
+            </label>
+            <button class="btn sm" id="igGen" type="button">Generate</button>
+            <button class="btn ghost sm" id="igRand" type="button">Random seed</button>
+            <button class="btn ghost sm" id="igDl" type="button">Download PNG</button>
+            <p class="note">Procedural art made on your device from the seed. The same seed always gives the same image.</p>
+          </div>
+          <div class="stage"><canvas id="igCv" width="800" height="600"></canvas></div>
+        </div>
+
+        <div class="panel" data-p="vid" hidden>
+          <div class="ctl">
+            <label>Motion
+              <select id="vdStyle">
+                <option value="orbit">Orbiting dots</option>
+                <option value="wave">Wave lines</option>
+                <option value="pulse">Pulse rings</option>
+              </select>
+            </label>
+            <label>Palette
+              <select id="vdPal">
+                <option value="aurora">Candy</option>
+                <option value="ember">Sunny</option>
+                <option value="tide">Bubble</option>
+                <option value="mono">Ink</option>
+              </select>
+            </label>
+            <label>Length (seconds) <span id="vdLv">4</span><input type="range" id="vdLen" min="2" max="10" value="4"></label>
+            <button class="btn sm" id="vdRec" type="button">Record video</button>
+            <button class="btn ghost sm" id="vdDl" type="button" disabled>Download video</button>
+            <p class="note" id="vdNote">Plays live below. Record captures it as a WebM clip.</p>
+          </div>
+          <div class="stage"><canvas id="vdCv" width="640" height="360"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="sec-head"><span class="chip">Process</span><h2>From hello to launch</h2></div>
+      <div class="steps">
+        <div class="step"><div class="n" style="background:var(--g-cool);color:#fff">1</div><small>Week 1</small><h3>Discover</h3><p>Goals, audience and the one job the site must do. You get a one-page brief.</p></div>
+        <div class="step"><div class="n" style="background:var(--g-main);color:#fff">2</div><small>Weeks 1–2</small><h3>Design</h3><p>Colour, type and motion direction, then key screens and a clickable prototype.</p></div>
+        <div class="step"><div class="n" style="background:var(--g-warm)">3</div><small>Weeks 3–5</small><h3>Build</h3><p>Production code, with performance and accessibility checked at each milestone.</p></div>
+        <div class="step"><div class="n" style="background:var(--g-mint)">4</div><small>Week 6</small><h3>Launch</h3><p>Testing, handover and a short training session so your team can keep going.</p></div>
+      </div>
+    </section>
+
+    <section id="contact" style="padding-top:0">
+      <div class="contact">
+        <div>
+          <span class="chip">Contact</span>
+          <h2 style="margin-top:16px">Got an idea? Say hi.</h2>
+          <p>Send a short brief and we keep it in the studio inbox. You can still copy it if you want your own record.</p>
+          <div class="mail"><span id="mailTxt">hello@orbit.example</span><button class="btn sm" type="button" id="mailCopy">Copy</button></div>
+        </div>
+        <form class="brief" id="briefForm" novalidate>
+          <div class="row">
+            <label>Name<input type="text" id="bfName" name="name" autocomplete="name" placeholder="Your name" maxlength="80" required></label>
+            <label>Email<input type="email" id="bfMail" name="email" autocomplete="email" placeholder="you@company.com" maxlength="120" required></label>
+          </div>
+          <div class="row">
+            <label>Project type
+              <select id="bfType" name="type">
+                <option>3D / WebGL experience</option>
+                <option>Brand identity</option>
+                <option>Motion and media</option>
+                <option>Website or design system</option>
+              </select>
+            </label>
+            <label>Timeline
+              <select id="bfTime" name="timeline">
+                <option>Within 1 month</option>
+                <option>1 to 3 months</option>
+                <option>Flexible</option>
+              </select>
+            </label>
+          </div>
+          <label>What are you making?<textarea id="bfMsg" name="message" placeholder="A few lines about the goal, audience and any links." maxlength="4000" required></textarea></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn pink" type="submit" id="bfSend">Send brief</button>
+            <button class="btn soft" type="button" id="bfCopy" disabled>Copy brief</button>
+          </div>
+          <p class="bf-status" id="bfStatus" role="status"></p>
+          <div class="out" id="bfOut" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="fgrid">
+        <div>
+          <a class="logo" href="#top" style="margin-bottom:10px"><i></i>orbit</a>
+          <p class="note" style="max-width:30ch">An independent interactive studio. Websites that float.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+        </div>
+        <div>
+          <h4>Studio tools</h4>
+          <a href="#studio">Logo maker</a>
+          <a href="#studio">Background remover</a>
+          <a href="#studio">Watermark remover</a>
+          <a href="#studio">Image and video generator</a>
+        </div>
+        <div>
+          <h4>Say hi</h4>
+          <a href="#contact">Email</a>
+          <a href="#contact">Start a project</a>
+          <a href="/admin">Inbox</a>
+        </div>
+      </div>
+      <div class="legal"><span>© 2026 Orbit Studio</span><span>Demo site. Swap in your own content.</span></div>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

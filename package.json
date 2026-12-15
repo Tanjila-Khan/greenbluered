@@ -1,0 +1,18 @@
+{
+  "name": "orbit-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Orbit studio portfolio — playful 3D site with studio tools and a contact backend.",
+  "scripts": {
+    "start": "node backend/index.js",
+    "dev": "node --watch backend/index.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "nodemailer": "^10.6.7"
+  }
+}
