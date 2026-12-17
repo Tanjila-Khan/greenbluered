@@ -2,7 +2,7 @@
 
 export function getSite(email) {
   return {
-    name: "Orbit Studio",
+    name: "greenbluered studio",
     email,
     marquee: [
       "3D & WebGL",

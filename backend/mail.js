@@ -85,8 +85,8 @@ export async function sendTest() {
   await tx.sendMail({
     from: cfg.from,
     to: cfg.to,
-    subject: "Orbit mailbox test",
-    text: "The studio mailbox is connected. New project briefs will arrive here, and you can reply directly to the customer.",
+    subject: "greenbluered studio mailbox test",
+    text: "The greenbluered studio mailbox is connected. New project briefs will arrive here, and you can reply directly to the customer.",
   });
   return { ok: true, message: `Test email sent to ${cfg.to}.` };
 }

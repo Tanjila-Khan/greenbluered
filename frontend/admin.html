@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Inquiries · Orbit</title>
+  <title>Inquiries · greenbluered studio</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
   <div class="glow" aria-hidden="true"></div>
   <main class="wrap page-pad">
-    <a class="logo" href="/"><i></i>orbit</a>
+    <a class="logo" href="/"><i></i>greenbluered studio</a>
     <section>
       <div class="sec-head">
         <span class="chip"><i></i>Studio inbox</span>
@@ -42,13 +42,13 @@
       pending: "Saved, waiting to email",
       failed: "Saved, email failed",
     };
-    let key = sessionStorage.getItem("orbit-admin-key") || "";
+    let key = sessionStorage.getItem("greenbluered-admin-key") || "";
     if (key) $("key").value = key;
 
     $("gate").addEventListener("submit", (e) => {
       e.preventDefault();
       key = $("key").value;
-      sessionStorage.setItem("orbit-admin-key", key);
+      sessionStorage.setItem("greenbluered-admin-key", key);
       load();
     });
     refresh.addEventListener("click", load);

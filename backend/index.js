@@ -13,8 +13,8 @@ const root = path.join(__dirname, "..");
 loadEnv(path.join(root, ".env"));
 
 const PORT = Number(process.env.PORT) || 3000;
-const ADMIN_KEY = process.env.ADMIN_KEY || "orbit-dev-key";
-const CONTACT_EMAIL = process.env.CONTACT_EMAIL || "hello@orbit.example";
+const ADMIN_KEY = process.env.ADMIN_KEY || "greenbluered-dev-key";
+const CONTACT_EMAIL = process.env.CONTACT_EMAIL || "hello@greenbluered.example";
 
 const app = express();
 app.disable("x-powered-by");
@@ -23,7 +23,7 @@ app.use(express.json({ limit: "32kb" }));
 const hits = new Map();
 
 app.get("/api/health", (_req, res) => {
-  res.json({ ok: true, service: "orbit-portfolio" });
+  res.json({ ok: true, service: "greenbluered-studio" });
 });
 
 app.get("/api/site", (_req, res) => {
@@ -127,7 +127,7 @@ app.use((err, _req, res, _next) => {
 
 app.listen(PORT, () => {
   const mail = mailStatus();
-  console.log(`Orbit portfolio running at http://localhost:${PORT}`);
+  console.log(`greenbluered studio running at http://localhost:${PORT}`);
   console.log("Inquiries database: data/orbit.db");
   if (mail.ready) {
     console.log(`Mailbox connected. Briefs email to ${mail.to}`);
@@ -218,7 +218,7 @@ function buildBrief(value, to) {
     `To: ${to}`,
     `Subject: New project, ${value.type}`,
     "",
-    "Hi Orbit,",
+    "Hi greenbluered studio,",
     "",
     `I'm ${value.name} (${value.email}).`,
     `Project: ${value.type}`,

@@ -1,9 +1,9 @@
 {
-  "name": "orbit-portfolio",
+  "name": "greenbluered-studio",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Orbit studio portfolio — playful 3D site with studio tools and a contact backend.",
+  "description": "greenbluered studio — playful 3D site with studio tools and a contact backend.",
   "scripts": {
     "start": "node backend/index.js",
     "dev": "node --watch backend/index.js"

@@ -26,7 +26,7 @@ a{color:inherit}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 28%,transparent)}
 .nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:50;padding-top:10px}
 .nav .pill{display:flex;align-items:center;justify-content:space-between;gap:12px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:var(--shadow)}
-.logo{display:flex;align-items:center;gap:10px;font:600 24px var(--f-display);text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font:600 clamp(15px, 2vw, 22px) var(--f-display);text-decoration:none;white-space:nowrap}
 .logo i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--pink) 45%,var(--violet));box-shadow:inset -3px -3px 0 rgba(0,0,0,.12)}
 .links{display:flex;gap:6px}
 .links a{text-decoration:none;font-weight:500;font-size:14px;padding:8px 14px;border-radius:999px;color:var(--muted);transition:background .2s,color .2s}

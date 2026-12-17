@@ -1,4 +1,4 @@
-/* Orbit portfolio — interactive frontend. Studio tools stay in the browser. Contact and project data come from the API. */
+/* greenbluered studio — interactive frontend. Studio tools stay in the browser. Contact and project data come from the API. */
 const $ = (id) => document.getElementById(id);
 const rnd = (s) => {
   let h = 1779033703 ^ s.length;
